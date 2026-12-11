@@ -19,8 +19,11 @@ jobs:
       - run: python scripts/routing.py candidate/sr_smart_routing_v0.1.conf --report audit.json
       - if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.ref == 'refs/heads/main')
         run: python scripts/routing.py candidate/sr_smart_routing_v0.1.conf --upstream --report audit.json
+      - run: python scripts/service_audit.py candidate/sr_smart_routing_v0.1.conf tests/service_hosts.csv --report service-audit.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: routing-audit
-          path: audit.json
+          path: |
+            audit.json
+            service-audit.json
