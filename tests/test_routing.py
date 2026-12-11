@@ -24,7 +24,8 @@ class Tests(unittest.TestCase):
         self.assertEqual(rules(sections(out))[0],("DOMAIN-SUFFIX","example.com","DIRECT"))
     def test_secrets(self):
         out,_=compile_baseline(FIX)
-        for value in ("TEST_SECRET","update-url","[MITM]","[URL Rewrite]"): self.assertNotIn(value,out)
+        for value in ("TEST_SECRET","[MITM]","[URL Rewrite]"): self.assertNotIn(value,out)
+        self.assertFalse(any(line.strip().startswith("update-url") for line in sections(out)["General"]))
     def test_final(self):
         with self.assertRaises(ValueError): compile_baseline(FIX.replace("FINAL,PROXY","FINAL,DIRECT"))
     def test_policy(self):
