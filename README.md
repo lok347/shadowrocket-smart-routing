@@ -36,6 +36,28 @@ python scripts/service_audit.py candidate/sr_smart_routing_v0.1.conf tests/servi
 
 上游在线比对 [2026-12-11](https://github.com/lok347/shadowrocket-smart-routing/actions/runs/48702697295)：标准化后均为 777 条，新增 0、删除 0，顺序和 General 一致。上游 SHA256: `de5bdee037ab272b8547baeca746e1e6fc07197bc6fbb57c64e97c85a089830a`。这是该次下载的证据，不代表当前或未来文件固定。候选配置维持不变。
 
+## V0.2 本地网络实证工具
+
+[network_probe.py](scripts/network_probe.py) 使用系统 curl，仅访问 [8 个公开 HTTPS 测试入口](tests/probe_endpoints.csv)，记录 HTTP 状态、连接成功率、DNS/连接/TLS/首字节/总时间及 P50/P95。不会修改系统、记录出口 IP、读取节点密码或执行登录。默认 A-B-B-A 四个区块，每个区块由操作者手动切换并确认配置；默认每入口每组 6 次请求，共 96 次。相同设备、网络、节点、模块及时间段才有可比性。
+
+在支持这两份 Shadowrocket 配置的 Mac 上，使用已启用的 TUN/透明代理：
+
+```sh
+git clone https://github.com/lok347/shadowrocket-smart-routing.git
+cd shadowrocket-smart-routing
+python3 scripts/network_probe.py --network wifi --out local-probe.json
+```
+
+若客户端仅提供系统 HTTP 代理，必须显式指定对应的本地代理端口（示例端口须替换为实际值）：
+
+```sh
+python3 scripts/network_probe.py --network wifi --proxy http://127.0.0.1:8118 --out local-probe.json
+```
+
+**注意：** MonoCloud/Hiddify 的测试不能直接证明 iPhone Shadowrocket 配置的效果，除非两组配置实际由同一受测客户端执行。iPhone 上先使用 [真机验收表](tests/acceptance.csv) 进行应用级对照测试。未经确认的 TUN 路径可能只是普通直连；工具不验证实际路由和节点。HTTP 2xx/3xx 只是公开入口探测，403/429 单独报告，不能当作登录或实际业务成功。显式代理下 DNS/TCP 等指标可能反映代理本身。样本不足 30 时 P95 仅供探索。先比较成功率，再比较成功请求延迟，不能靠丢弃失败请求获得虚假提速。报告保存在本地，不自动上传。
+
+初步验收目标：不出现已知业务回归，专项改善须可重复；小样本不做稳定性 99% 的结论。扩大样本时应分多个时段及网络重复，不通过则保留 V0.1。基础版继续保留原有规则，不自动合并专项配置。
+
 ## 来源和许可
 
 候选规则改编自 [Johnshall / Shadowrocket-ADBlock-Rules-Forever](https://github.com/Johnshall/Shadowrocket-ADBlock-Rules-Forever)（源于 h2y 的 Shadowrocket-ADBlock-Rules 及其贡献者），原始配置 [sr_top500_whitelist.conf](https://github.com/Johnshall/Shadowrocket-ADBlock-Rules-Forever/blob/release/sr_top500_whitelist.conf)。规则按 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) 发布，见上游 [LICENSE](https://github.com/Johnshall/Shadowrocket-ADBlock-Rules-Forever/blob/release/LICENSE)。修改范围为顺序不变的去重、脱敏、移除重写和自动更新地址。AppleNews 外部规则由 [blackmatrix7](https://github.com/blackmatrix7/ios_rule_script) 维护，仅引用未复制。其他上游来源的独立许可及版本锁定仍需复核。项目自编脚本的独立授权待确定。
