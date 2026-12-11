@@ -1,0 +1,10 @@
+service,network,original_success,candidate_success,original_latency_ms,candidate_latency_ms,notes
+WeChat,Wi-Fi,,,,,
+Payment and banks,Wi-Fi,,,,,
+App Store,Wi-Fi,,,,,
+APNs,5G,,,,,
+LAN,Wi-Fi,,,,,
+ChatGPT,5G,,,,,
+GitHub,Wi-Fi,,,,,
+YouTube,5G,,,,,
+Adblock compatibility,Wi-Fi,,,,,
