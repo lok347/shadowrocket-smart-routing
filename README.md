@@ -22,7 +22,19 @@ python scripts/routing.py candidate/sr_smart_routing_v0.1.conf --report audit.js
 python scripts/routing.py candidate/sr_smart_routing_v0.1.conf --upstream --report audit.json
 ```
 
-[Actions](../../actions)：提交、PR、手动触发执行静态测试；每日 08:35 (UTC+8) 比对上游规则并生成报告。只读，不会修改配置或发布未经验证的新版本。每周三审核是拟定发布节奏；稳定版必须经过实测和人工审核，未通过则不更新。专项 AI、Apple、GitHub 等规则后续独立实验。尚无稳定版和一键自动更新捷径。
+[Actions](https://github.com/lok347/shadowrocket-smart-routing/actions)：提交、PR、手动触发执行静态测试；每日 08:35 (UTC+8) 比对上游规则并生成报告。只读，不会修改配置或发布未经验证的新版本。每周三审核是拟定发布节奏；稳定版必须经过实测和人工审核，未通过则不更新。专项 AI、Apple、GitHub 等规则后续独立实验。尚无稳定版和一键自动更新捷径。
+
+## P0 服务级回归（2026-12-11）
+
+[服务主机清单](tests/service_hosts.csv) 包括国内、Apple、AI、开发、媒体、通信及财经服务。OpenAI 和 Apple 相关测试以官方网络文档为依据；其余标为人工选取。服务主机只是测试样本，不是自动写入代理或直连规则的名单。
+
+```sh
+python scripts/service_audit.py candidate/sr_smart_routing_v0.1.conf tests/service_hosts.csv --report service-audit.json
+```
+
+静态模型列出域名匹配前可能命中的 IP/GEOIP/远端规则策略；只要可能同时出现 DIRECT 和 PROXY 即标为 conditional，不把未知情况误判成确定路由。skip-proxy 仅标为候选 bypass。真实 DNS、系统代理行为、WebSocket、UDP、业务登录及下载需设备验证。GitHub Actions 每次主分支提交及定时执行上游在线比对和服务静态分析，不自动更改规则。
+
+上游在线比对 [2026-12-11](https://github.com/lok347/shadowrocket-smart-routing/actions/runs/48702697295)：标准化后均为 777 条，新增 0、删除 0，顺序和 General 一致。上游 SHA256: `de5bdee037ab272b8547baeca746e1e6fc07197bc6fbb57c64e97c85a089830a`。这是该次下载的证据，不代表当前或未来文件固定。候选配置维持不变。
 
 ## 来源和许可
 
