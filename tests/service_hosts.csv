@@ -1,0 +1,39 @@
+category,host,task,source
+Domestic,weixin.qq.com,messaging,manual
+Domestic,wx.qq.com,messaging,manual
+Domestic,alipay.com,payment,manual
+Domestic,taobao.com,shopping,manual
+Domestic,jd.com,shopping,manual
+Domestic,eastmoney.com,quotes,manual
+Domestic,10jqka.com.cn,quotes,manual
+Apple,apps.apple.com,app store,https://support.apple.com/en-us/101555
+Apple,mesu.apple.com,software update,https://support.apple.com/en-us/101555
+Apple,account.apple.com,account,https://support.apple.com/en-us/101555
+Apple,icloud.com,cloud sync,https://support.apple.com/en-us/101555
+Apple,gateway.icloud.com,cloud sync,https://support.apple.com/en-us/101555
+Apple,register.appattest.apple.com,app attestation,https://help.openai.com/en/articles/9247338
+Apple,captive.apple.com,captive portal,manual
+AI,chatgpt.com,chat and Codex,https://help.openai.com/en/articles/9247338
+AI,ws.chatgpt.com,conversation WebSocket,https://help.openai.com/en/articles/9247338
+AI,auth.openai.com,login,https://help.openai.com/en/articles/9247338
+AI,api.openai.com,API,manual
+AI,files.oaiusercontent.com,uploads,https://help.openai.com/en/articles/9247338
+AI,cdn.oaistatic.com,static assets,https://help.openai.com/en/articles/9247338
+AI,challenges.cloudflare.com,challenge,https://help.openai.com/en/articles/9247338
+AI,cdn.workos.com,identity dependency,https://help.openai.com/en/articles/9247338
+AI,claude.ai,chat,manual
+AI,api.anthropic.com,API,manual
+AI,gemini.google.com,chat,manual
+Developer,github.com,repository,manual
+Developer,api.github.com,API,manual
+Developer,raw.githubusercontent.com,config downloads,manual
+Developer,objects.githubusercontent.com,assets,manual
+Developer,pypi.org,packages,manual
+Developer,registry.npmjs.org,packages,manual
+Media,www.youtube.com,video,manual
+Media,www.netflix.com,video,manual
+Communication,mail.google.com,email,manual
+Communication,telegram.org,messaging,manual
+Finance,paypal.com,payment,manual
+Finance,finance.yahoo.com,quotes,manual
+Finance,www.tradingview.com,charts,manual
