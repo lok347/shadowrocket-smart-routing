@@ -1,0 +1,9 @@
+id,url,scope
+apple_portal,https://captive.apple.com/hotspot-detect.html,public connectivity endpoint
+apple_store,https://apps.apple.com/,public landing
+github,https://github.com/,public landing
+github_raw,https://raw.githubusercontent.com/lok347/shadowrocket-smart-routing/main/README.md,public small file
+chatgpt,https://chatgpt.com/,public landing
+claude,https://claude.ai/,public landing
+gemini,https://gemini.google.com/,public landing
+baidu,https://www.baidu.com/,public landing
