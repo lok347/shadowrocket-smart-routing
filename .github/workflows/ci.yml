@@ -20,6 +20,12 @@ jobs:
       - if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.ref == 'refs/heads/main')
         run: python scripts/routing.py candidate/sr_smart_routing_v0.1.conf --upstream --report audit.json
       - run: python scripts/service_audit.py candidate/sr_smart_routing_v0.1.conf tests/service_hosts.csv --report service-audit.json
+      - name: Verify public Raw candidate matches checked-out file
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: |
+          curl --fail --silent --show-error --retry 2 --max-time 30 "https://raw.githubusercontent.com/lok347/shadowrocket-smart-routing/${GITHUB_SHA}/candidate/sr_smart_routing_v0.1.conf" -o /tmp/raw-candidate.conf
+          cmp /tmp/raw-candidate.conf candidate/sr_smart_routing_v0.1.conf
+          echo "Public Raw candidate byte comparison passed"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
