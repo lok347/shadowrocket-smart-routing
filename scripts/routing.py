@@ -18,10 +18,16 @@ def active(lines):
     return [x.strip() for x in lines if x.strip() and not x.lstrip().startswith(("#",";","//"))]
 def parse(line):
     p = tuple(x.strip() for x in line.split(","))
+    if p[0] in KINDS and len(p)>=(2 if p[0]=="FINAL" else 3):
+        idx=1 if p[0]=="FINAL" else 2
+        p=p[:idx]+(p[idx].upper(),)+p[idx+1:]
     if p[0] not in KINDS or len(p)<(2 if p[0]=="FINAL" else 3): raise ValueError("unsupported syntax")
     if p[0]=="FINAL" and len(p)!=2: raise ValueError("invalid FINAL")
-    if p[0] in {"IP-CIDR","IP-CIDR6"}: ipaddress.ip_network(p[1],strict=False)
+    if p[0] in {"IP-CIDR","IP-CIDR6"}:
+        ipaddress.ip_network(p[1],strict=False)
+        p=p[:1]+(p[1].lower(),)+p[2:]
     if p[0] in {"DOMAIN","DOMAIN-SUFFIX"} and not re.fullmatch(r"[A-Za-z0-9_.-]+",p[1]): raise ValueError("invalid domain")
+    if p[0] in {"DOMAIN","DOMAIN-SUFFIX","DOMAIN-KEYWORD"}: p=p[:1]+(p[1].lower(),)+p[2:]
     if p[0]=="RULE-SET" and p[1]!="https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/AppleNews/AppleNews.list": raise ValueError("unreviewed rule-set")
     if policy(p) not in {"DIRECT","PROXY"}: raise ValueError("nonstandard policy")
     return p
@@ -67,7 +73,7 @@ def main():
         if len(data)>2_000_000: raise ValueError("upstream too large")
         proposed, meta=compile_baseline(data.decode("utf-8-sig"))
         old=rules(sections(text)); new=rules(sections(proposed))
-        report["upstream"]={"sha256":hashlib.sha256(data).hexdigest(),"rule_count":len(new),"added":len(set(new)-set(old)),"removed":len(set(old)-set(new)),"ordered_rules_unchanged":old==new,"general_unchanged":active(sections(text)["General"])==active(sections(proposed)["General"]),"audit":meta["after"]}
+        report["upstream"]={"source":SOURCE,"sha256":hashlib.sha256(data).hexdigest(),"rule_count":len(new),"added":len(set(new)-set(old)),"removed":len(set(old)-set(new)),"added_rules":sorted(set(new)-set(old)),"removed_rules":sorted(set(old)-set(new)),"ordered_rules_unchanged":old==new,"general_unchanged":active(sections(text)["General"])==active(sections(proposed)["General"]),"audit":meta["after"]}
     rendered=json.dumps(report,ensure_ascii=False,indent=2)+"\n"
     if a.report: a.report.write_text(rendered,encoding="utf-8")
     print(rendered)
