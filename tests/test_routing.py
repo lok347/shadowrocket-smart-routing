@@ -32,6 +32,10 @@ class Tests(unittest.TestCase):
         with self.assertRaises(ValueError): compile_baseline(FIX.replace("GEOIP,CN,DIRECT","GEOIP,CN,Custom"))
     def test_unknown_general(self):
         with self.assertRaises(ValueError): compile_baseline(FIX.replace("ipv6 = false","unknown = true"))
+    def test_upstream_mixed_case(self):
+        out,report=compile_baseline(FIX.replace(',DIRECT',',Direct').replace(',PROXY',',Proxy'))
+        self.assertEqual(report['after']['rules'],4)
+        self.assertEqual(rules(sections(out))[-1],('FINAL','PROXY'))
     def test_candidate(self):
         f=pathlib.Path(__file__).resolve().parents[1]/"candidate/sr_smart_routing_v0.1.conf"
         self.assertEqual(validate(f.read_text())["rules"],777)
